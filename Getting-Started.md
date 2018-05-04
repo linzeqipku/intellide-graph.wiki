@@ -92,7 +92,12 @@ public class Demo {
 
     1. 需要注意的是，```GIT_DIR_PATH```的赋值不是git clone后得到的项目目录（```$DATA_DIR$/git```），而应该是其中的```.git```目录（```$DATA_DIR$/git/.git```）。
 
+## 3. 解析docx文档
 <span id = "docx"></span>
+
+//TODO: 把docx文档转成html格式
+
+//TODO: 如何解析转换后的docx文档
 
 <span id = "pptx"></span>
 
