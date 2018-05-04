@@ -1,0 +1,99 @@
+# Getting Started
+
+我们将通过一个简单的例子，来演示如何自动地从一个软件项目的相关数据中抽取出一个知识图谱。
+
+1. [环境与数据准备](#preparation)
+
+2. [解析java源代码](#sourcecode)
+
+3. [解析版本控制数据](#cvs)
+
+4. [解析docx文档](#docx)
+
+5. [解析pptx文档](#pptx)
+
+6. [挖掘关联关系](#link)
+
+## 1. 环境与数据准备
+<span id = "preparation"></span>
+
+## 2. 解析java源代码
+<span id = "sourcecode"></span>
+
+本系统目前能够支持对java源代码的解析。
+
+```$DATA_DIR$\src```目录中给出了TSR项目的java源代码。运行下面这段程序，对这些java源代码数据进行解析：
+
+```
+import cn.edu.pku.sei.intellide.graph.extraction.javacode_to_neo4j.JavaCodeGraphBuilder;
+
+public class Demo {
+
+    public static void main(String[] args){
+        GRAPH_DIR_PATH = ... ; // 赋值为 $GRAPH_DIR$
+        SRC_DIR_PATH = ... ; // 赋值为 $DATA_DIR$/src
+        JavaCodeGraphBuilder.process(GRAPH_DIR_PATH, SRC_DIR_PATH);
+    }
+
+}
+```
+
+这段程序对```$DATA_DIR$/src```目录中的java源代码数据完成了解析，并将解析结果存储到了位于```$GRAPH_DIR$```目录的neo4j图数据库中。
+
+* 使用neo4j图数据库系统提供的可视化界面查看```$GRAPH_DIR$```目录中的图数据：
+
+    1. 将```$GRAPH_DIR$```目录复制到```neo4j-community-3.3.4/data/databases```目录中，并将复制后的目录重命名为graphdb；
+
+    2. 运行 ```neo4j-community-3.3.4/bin/neo4j.bat console``` (windows) / ```neo4j-community-3.3.4/bin/neo4j console``` (linux/osX)；
+
+    3. 访问```http://localhost:7474```。
+
+* 补充说明：
+
+    1. 所有```.java```文件必须是可以通过编译的；
+
+    2. ```$GRAPH_DIR$```目录及其子目录中的所有非```.java```文件都会被系统自动忽略；
+
+    3. ```.java```文件可以放在```$GRAPH_DIR$```目录或其任意子目录中，不一定非要按照java package路径存放。
+
+## 3. 解析版本控制数据
+<span id = "cvs"></span>
+
+本系统目前能够支持对git版本控制数据的解析。
+
+TSR项目在开发时采用的是SVN版本控制系统，其SVN地址为：```http://dev.sei.pku.edu.cn/svn/TSR/TSR/```。
+
+为了解析TSR项目的版本控制数据，需要先将SVN版本库迁移为git版本库。
+在这个示例里面，我们直接使用迁移完成后的git版本库数据：```$DATA_DIR$/git```。
+这一数据是通过运行如下命令得到的：
+
+```git svn clone http://dev.sei.pku.edu.cn/svn/TSR/TSR/```
+
+运行下面这段程序，对这一git版本库数据进行解析：
+
+```
+import cn.edu.pku.sei.intellide.graph.extraction.git_to_neo4j.GitGraphBuilder;
+
+public class Demo {
+
+    public static void main(String[] args){
+        GRAPH_DIR_PATH = ... ; // 赋值为 $GRAPH_DIR$
+        GIT_DIR_PATH = ... ; // 赋值为 $DATA_DIR$/git/.git
+        GitGraphBuilder.process(GRAPH_DIR_PATH, SRC_DIR_PATH);
+    }
+
+}
+```
+
+这段程序对```$DATA_DIR$/git/.git```目录中的git版本控制数据完成了解析，并将解析结果存储到了位于```$GRAPH_DIR$```目录的neo4j图数据库中。
+目前，```$GRAPH_DIR$```中即有之前从java源代码中解析出来的知识，也有我们在这一步新加入的从git版本库中解析出来的知识。
+
+* 补充说明：
+
+    1. 需要注意的是，```GIT_DIR_PATH```的赋值不是git clone后得到的项目目录（```$DATA_DIR$/git```），而应该是其中的```.git```目录（```$DATA_DIR$/git/.git```）。
+
+<span id = "docx"></span>
+
+<span id = "pptx"></span>
+
+<span id = "link"></span>
