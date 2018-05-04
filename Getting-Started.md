@@ -92,12 +92,64 @@ public class Demo {
 
     1. 需要注意的是，```GIT_DIR_PATH```的赋值不是git clone后得到的项目目录（```$DATA_DIR$/git```），而应该是其中的```.git```目录（```$DATA_DIR$/git/.git```）。
 
-## 3. 解析docx文档
+## 4. 解析docx文档
 <span id = "docx"></span>
 
 //TODO: 把docx文档转成html格式
+运行```docx_to_html.py```脚本，将docx文档转化成html格式
+```
+    import mammoth
+    from zipfile import BadZipFile
+    import os
 
+    path='...'   # 赋值为 $DATA_DIR$\docx 文档路径
+    html_path='...'  # 赋值为 $DATA_DIR\html html格式文件保存路径 
+
+    def gci(filepath):
+	    files = os.listdir(filepath)
+	    for fi in files:
+		    fi_d = os.path.join(filepath,fi)			
+		    if os.path.isdir(fi_d):
+			    gci(fi_d)					 
+		    else:
+			    parse(os.path.join(filepath,fi_d))
+
+    def parse(filepath):
+	    if filepath.endswith('.docx') and not '~$' in filepath:
+		    docx_file=open(filepath, "rb")
+		    print(filepath)
+		    try:
+			    result = mammoth.convert_to_html(docx_file)
+			    docx_file.close()
+			    html = result.value
+			    html_file_name=os.path.abspath(html_path)+filepath[len(os.path.abspath(path)):-5]+'.html'
+			    if not os.path.exists(os.path.dirname(html_file_name)):
+				    os.makedirs(os.path.dirname(html_file_name))
+			    html_file=open(html_file_name, "w", encoding="utf8")
+			    html_file.write(html)
+			    html_file.close()
+		    except BadZipFile:
+			    print('    BadZipFile...')
+
+    gci(path)
+```
 //TODO: 如何解析转换后的docx文档
+
+```$DATA_DIR$\html```目录中给出了上一步骤生成的html格式文件。运行下面这段程序，对这些html格式文档数据进行解析：
+```
+   import cn.edu.pku.sei.intellide.graph.extraction.docx_to_neo4j.DocxGraphBuilder;
+
+    public class Demo {
+
+        public static void main(String[] args){
+            GRAPH_DIR_PATH = ... ; // 赋值为 $GRAPH_DIR$
+            HTML_DIR_PATH = ... ; // 赋值为 $DATA_DIR$/html
+            DocxGraphBuilder.process(GRAPH_DIR_PATH, HTML_DIR_PATH);
+        }
+
+    }
+```
+这段程序对```$DATA_DIR$/docx```目录中的文档数据完成了解析，并将解析结果存储到了位于```$GRAPH_DIR$```目录的neo4j图数据库中。
 
 <span id = "pptx"></span>
 
