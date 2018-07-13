@@ -133,7 +133,7 @@ public class Demo {
 
     gci(path)
 ```
-如何解析转换后的docx文档
+解析转换后的docx文档
 
 ```$DATA_DIR$\html```目录中给出了上一步骤生成的html格式文件。运行下面这段程序，对这些html格式文档数据进行解析：
 ```
@@ -152,5 +152,20 @@ public class Demo {
 这段程序对```$DATA_DIR$/docx```目录中的文档数据完成了解析，并将解析结果存储到了位于```$GRAPH_DIR$```目录的neo4j图数据库中。
 
 <span id = "pptx"></span>
-
+## 5. 挖掘关联关系
 <span id = "link"></span>
+完成上述各类型数据解析后，生成的图数据库位于```$GRAPH_DIR$```目录下，运行下面这段程序对不同类型知识实体建立关联关系：
+```
+import cn.edu.pku.sei.intellide.graph.extraction.code_mention_detector.CodeMentionDetector;
+import cn.edu.pku.sei.intellide.graph.extraction.code_tokenizer.CodeTokenizer;
+
+public class Demo{
+    public static void main(String[] args){
+         GRAPH_DIR_PATH = ... ; // 赋值为 $GRAPH_DIR$
+         CodeTokenizer.process(GRAPH_DIR_PATH);
+         CodeMentionDetector.process(GRAPH_DIR_PATH);
+}
+```
+* 补充说明
+  1. ```$GRAPH_DIR$```目录下的图数据库必须包含解析成功的Java源代码数据；
+  2. 必须先执行```CodeTokenizer.process()```，然后执行```CodeMentionDetector.process()```
