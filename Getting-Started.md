@@ -235,7 +235,7 @@ public class SnowView {
 
 }
 ```
-[项目前端程序snowview-intellide-graph地址](https://github.com/woooking/snowview/tree/intellide-graph)
+前端程序snowview-intellide-graph的项目地址[https://github.com/woooking/snowview/tree/intellide-graph](https://github.com/woooking/snowview/tree/intellide-graph)
 将前端代码的配置文件```src/config.ts```里的ip地址信息更改为对应的运行后台程序的ip地址
 
 使用```npm install```和```npm start```命令启动前端，浏览器访问前端的URL为：```http://ip:3000```
@@ -243,5 +243,6 @@ public class SnowView {
 * 补充说明
   1. 请选择chrome、firefox等浏览器，不支持ie浏览器
   2. 访问前端的URL为启动前端项目的机器的ip地址和3000接口
+
 
 
