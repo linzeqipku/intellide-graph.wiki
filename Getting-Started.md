@@ -16,6 +16,8 @@
 
 7. [配置项目信息](#config)
 
+8. [项目启动说明](#start)
+
 ## 1. 环境与数据准备
 <span id = "preparation"></span>
 
@@ -215,3 +217,31 @@ dataDir= $CACHE-DIR-PATH$//tmp
 * 补充说明
   1. ```project-final.json```文件里面的项目名需要和```Graph-项目名-chinese```保持一致
   2. 为区分中英文开发的项目，中文项目的图数据库文件命名规范为```Graph-项目名-chinese```
+
+## 8. 项目启动说明
+<span id = "start"></span>
+
+后台启动的类为```SnowView,java```，运行下面这段程序，启动后台程序:
+```
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class SnowView {
+
+    public static void main(String[] args) {
+        SpringApplication.run(SnowView.class, args);
+    }
+
+}
+```
+[项目前端程序snowview-intellide-graph地址](https://github.com/woooking/snowview/tree/intellide-graph)
+将前端代码的配置文件```src/config.ts```里的ip地址信息更改为对应的运行后台程序的ip地址
+
+使用```npm install```和```npm start```命令启动前端，浏览器访问前端的URL为：```http://ip:3000```
+
+* 补充说明
+  1. 请选择chrome、firefox等浏览器，不支持ie浏览器
+  2. 访问前端的URL为启动前端项目的机器的ip地址和3000接口
+
+
