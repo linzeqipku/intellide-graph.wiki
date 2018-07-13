@@ -95,7 +95,7 @@ public class Demo {
 ## 4. 解析docx文档
 <span id = "docx"></span>
 
-//TODO: 把docx文档转成html格式
+把docx文档转成html格式
 运行```docx_to_html.py```脚本，将docx文档转化成html格式
 ```
     import mammoth
@@ -133,7 +133,7 @@ public class Demo {
 
     gci(path)
 ```
-//TODO: 如何解析转换后的docx文档
+如何解析转换后的docx文档
 
 ```$DATA_DIR$\html```目录中给出了上一步骤生成的html格式文件。运行下面这段程序，对这些html格式文档数据进行解析：
 ```
