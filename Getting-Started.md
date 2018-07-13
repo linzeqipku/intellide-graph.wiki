@@ -150,9 +150,29 @@ public class Demo {
     }
 ```
 这段程序对```$DATA_DIR$/docx```目录中的文档数据完成了解析，并将解析结果存储到了位于```$GRAPH_DIR$```目录的neo4j图数据库中。
+* 补充说明
+  1. word文档格式必须是docx文件类型
+  2. word文档必须含有完整的目录章节标题等规范信息
+  3. 可以根据文档的特有的文本模式特性，开发进一步的解析策略以达到更好的解析效果
 
+## 5. 解析pptx文档
 <span id = "pptx"></span>
-## 5. 挖掘关联关系
+
+本系统目前能够支持对pptx格式文件的解析。
+
+```$DATA_DIR$\pptx```目录中给出了TSR项目的pptx文件。运行下面这段程序，对这些pptx文件数据进行解析：
+```
+import cn.edu.pku.sei.intellide.graph.extraction.pptx_to_neo4j;
+
+public class Demo{
+    public static void main(String[] args){
+         GRAPH_DIR_PATH = ... ; // 赋值为 $GRAPH_DIR$
+         PPTX_DIR_PATH = ... ;//赋值为$DATA_DIR$
+         PptxGraphBuilder.process(GRAPH_DIR_PATH,PPTX_DIR_PATH);
+}
+```
+
+## 6. 挖掘关联关系
 <span id = "link"></span>
 完成上述各类型数据解析后，生成的图数据库位于```$GRAPH_DIR$```目录下，运行下面这段程序对不同类型知识实体建立关联关系：
 ```
