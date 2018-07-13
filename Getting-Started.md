@@ -197,13 +197,13 @@ public class Demo{
 ## 7. 配置项目信息
 <span id = "config></span>
 
-经过上述1-6步骤的数据解析以及关联关系建立工作，图数据库生成完成.中文项目的图数据的文件命名规范为```Graph-项目名-chinese```
-在```resources```目录下的```application.properties```文件中更改对应于本地的图数据库目录地址和文件缓存目录地址
+经过上述1-6步骤的数据解析以及关联关系建立，完成图数据库生成。中文项目的图数据的文件命名规范为```Graph-项目名-chinese```
+配置```resources```目录下的```application.properties```文件路径信息
 ```
 graphDir = $Graph-DIR-PATH$//Graph- 
 dataDir= $CACHE-DIR-PATH$//tmp
 ```
-```$Graph-DIR-PATH$```为本地对应的图数据路径，```$CACHE-DIR-PATH$```为本地对应的文件缓存路径，可任意指定缓存路径
+```$Graph-DIR-PATH$```为本地对应的图数据路径，```$CACHE-DIR-PATH$```为任意指定的文件缓存路径
 
 在```resources```目录下的```project-final.json```文件下加入新生成的项目信息，配置对应的json数据段
 ```
