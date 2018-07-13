@@ -14,6 +14,8 @@
 
 6. [挖掘关联关系](#link)
 
+7. [配置项目信息](#config)
+
 ## 1. 环境与数据准备
 <span id = "preparation"></span>
 
@@ -174,6 +176,7 @@ public class Demo{
 
 ## 6. 挖掘关联关系
 <span id = "link"></span>
+
 完成上述各类型数据解析后，生成的图数据库位于```$GRAPH_DIR$```目录下，运行下面这段程序对不同类型知识实体建立关联关系：
 ```
 import cn.edu.pku.sei.intellide.graph.extraction.code_mention_detector.CodeMentionDetector;
@@ -189,3 +192,26 @@ public class Demo{
 * 补充说明
   1. ```$GRAPH_DIR$```目录下的图数据库必须包含解析成功的Java源代码数据；
   2. 必须先执行```CodeTokenizer.process()```，然后执行```CodeMentionDetector.process()```
+  3. 完成关联关系建立后，图数据库生成工作全部完成
+
+## 7. 配置项目信息
+<span id = "config></span>
+
+经过上述1-6步骤的数据解析以及关联关系建立工作，图数据库生成完成.中文项目的图数据的文件命名规范为```Graph-项目名-chinese```
+在```resources```目录下的```application.properties```文件中更改对应于本地的图数据库目录地址和文件缓存目录地址
+```
+graphDir = $Graph-DIR-PATH$//Graph- 
+dataDir= $CACHE-DIR-PATH$//tmp
+```
+```$Graph-DIR-PATH$```为本地对应的图数据路径，```$CACHE-DIR-PATH$```为本地对应的文件缓存路径，可任意指定缓存路径
+
+在```resources```目录下的```project-final.json```文件下加入新生成的项目信息，配置对应的json数据段
+```
+{
+   "name":"项目名",
+   "description":"项目描述"
+}
+```
+* 补充说明
+  1. ```project-final.json```文件里面的项目名需要和```Graph-项目名-chinese```保持一致
+  2. 为区分中英文开发的项目，中文项目的图数据库文件命名规范为```Graph-项目名-chinese```
